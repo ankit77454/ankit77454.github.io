@@ -574,6 +574,54 @@
       .vr-most .heart-text{color:#c2435e}
       .vr-sub{margin-top:1.2rem}
       .foot-visitors{margin-top:.8rem}
+
+      /* ---------- counts, shared comments, search/sort, zoom, related ---------- */
+      .agg-line .comment-text{color:var(--accent)}
+      .agg-line .share-text{color:var(--muted)}
+      .comment-panel{padding:.6rem .1rem 0}
+      .comment-panel[hidden]{display:none}
+      .comment-list{list-style:none;margin:0 0 .6rem;padding:0;display:grid;gap:.5rem}
+      .comment-item{background:var(--accent-soft);border-radius:10px;padding:.55rem .75rem;font-size:.88rem;overflow-wrap:anywhere}
+      .comment-item .who{display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+      .comment-item .when{font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+      .comment-empty{margin:0 0 .6rem;color:var(--muted);font-size:.88rem}
+      .comment-empty[hidden]{display:none}
+      .comment-form{display:grid;gap:.45rem}
+      .comment-form input,.comment-form textarea{width:100%;padding:.55rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:.92rem}
+      .comment-form textarea{min-height:3.6rem;resize:vertical}
+      .comment-form input:focus-visible,.comment-form textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+      .search-sort{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1rem;align-items:center}
+      .search-box{flex:1 1 13rem;max-width:22rem;min-height:2.5rem;padding:.45rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem}
+      .search-box:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+      .sort-select{min-height:2.5rem;padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.88rem;font-weight:600}
+      .card .ph{background:linear-gradient(100deg,var(--accent-soft) 40%,var(--surface) 50%,var(--accent-soft) 60%);background-size:200% 100%;animation:ph-shimmer 1.4s linear infinite}
+      @keyframes ph-shimmer{to{background-position:-200% 0}}
+      .card img{opacity:0}
+      .card img.loaded{opacity:1}
+      .card:hover img,.card-open:focus-visible img{transform:scale(1.04)}
+      .lb-counts{margin:.45rem 0 0;font-size:.9rem;font-weight:600;color:rgba(243,245,241,.88)}
+      .lb-counts[hidden]{display:none}
+      .lb-comments{max-width:34rem;margin:.7rem auto 0;text-align:left}
+      .lb-comments[hidden]{display:none}
+      .lb-comments .comment-item{background:rgba(255,255,255,.09);color:#f3f5f1}
+      .lb-comments .comment-item .who{color:#a8d5bc}
+      .lb-comments .comment-item .when{color:rgba(243,245,241,.65)}
+      .lb-comments .comment-empty{color:rgba(243,245,241,.75)}
+      .lb-comments .comment-form input,.lb-comments .comment-form textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#f3f5f1}
+      .lb-comments .comment-form input::placeholder,.lb-comments .comment-form textarea::placeholder{color:rgba(243,245,241,.55)}
+      .lb-cap{max-height:62vh;overflow-y:auto}
+      .lb-stage img{transition:transform .25s ease;cursor:zoom-in;touch-action:none}
+      .lb-stage img.zoomed{cursor:grab}
+      .lb-related{max-width:40rem;margin:.9rem auto 0}
+      .lb-related[hidden]{display:none}
+      .lb-related h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-weight:600;margin:0 0 .5rem;color:#f3f5f1}
+      .lb-related-row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+      .lb-related-row button{padding:0;border:1px solid rgba(255,255,255,.35);border-radius:8px;overflow:hidden;background:none;min-height:0}
+      .lb-related-row img{width:72px;height:54px;object-fit:cover;display:block}
+      .lb-related-row button:focus-visible{outline:2px solid #a8d5bc;outline-offset:2px}
+      .foot-share{margin-top:.9rem}
+      @media (prefers-reduced-motion: reduce){.card .ph{animation:none}.lb-stage img{transition:none}}
+
       @media(max-width:640px){.topbar .visitor-counter{display:none!important}.visitor-pill .visitor-word{display:none}.responses-btn .responses-word{display:none}.vr-item{grid-template-columns:52px 1fr}.vr-item img{width:52px;height:52px}}
 
       @media (prefers-reduced-motion: reduce) {
@@ -699,7 +747,7 @@
       <section id="gallery" class="wrap" aria-label="Travel photo gallery">
         <div class="section-head">
           <h2 id="galleryTitle">Safar ki photos</h2>
-          <p>36 photos — purani wali aur Instagram highlights wali, sections mein baanti hui. Photo par tap karo, badi hokar khul jayegi. Neeche diye stars se rating do, dil wala like karo, comment likho, ya photo download kar lo. Har photo ke neeche sab visitors ke kul likes aur average rating bhi dikhti hai; comment abhi aapke apne device par hi save hota hai.</p>
+          <p>36 photos — purani wali aur Instagram highlights wali, sections mein baanti hui. Photo par tap karo, badi hokar khul jayegi. Neeche diye stars se rating do, dil wala like karo, comment likho, ya photo download kar lo. Har photo ke neeche usi jagah sab visitors ke kul likes, comments, shares aur average rating dikhte hain — comment likho to wo sabko usi photo ke neeche dikhega.</p>
         </div>
 
         <div class="filters" role="group" aria-label="Photo filter">
@@ -708,6 +756,17 @@
           <button type="button" class="chip" data-filter="kashmir" aria-pressed="false">Kashmir</button>
           <button type="button" class="chip" data-filter="sheher" aria-pressed="false">Sheher aur jheelein</button>
           <button type="button" class="chip chip-action" id="shuffleBtn">Koi bhi ek photo</button>
+          <button type="button" class="chip" id="likedFilter" aria-pressed="false">Meri pasand ♥</button>
+        </div>
+        <div class="search-sort">
+          <input type="search" class="search-box" id="searchBox" placeholder="Jagah dhundho — jaise Gurez, Dal Lake, Udaipur…" aria-label="Jagah ke naam se photo dhundho" />
+          <label class="sort-label" for="sortSelect" style="font-size:.88rem;font-weight:600;color:var(--muted)">Sort:</label>
+          <select class="sort-select" id="sortSelect" aria-label="Photos sort karo">
+            <option value="default">Asli order</option>
+            <option value="liked">Sabse zyada liked pehle</option>
+            <option value="rated">Sabse zyada rated pehle</option>
+            <option value="commented">Sabse zyada comments pehle</option>
+          </select>
         </div>
         <p class="count-line" id="countLine" aria-live="polite"></p>
 
@@ -970,7 +1029,7 @@
             <h3>Aapki rating, like aur comments</h3>
             <p id="summaryLine"></p>
             <ul id="summaryList"></ul>
-            <p style="margin-top:0.6rem">Aapke like aur rating sab visitors ke totals mein jud gaye hain. Comment abhi sirf aapke device par hai — Ankit tak bhejne ke liye copy karke WhatsApp ya Instagram par bhej dein.</p>
+            <p style="margin-top:0.6rem">Aapke like, rating aur comment sab visitors ko dikhte hain — har photo ke neeche uske counts aur comments usi jagah milenge.</p>
           </div>
           <div>
             <button type="button" class="btn btn-solid" id="copyRatingBtn">Copy karke bhejo</button>
@@ -985,7 +1044,7 @@
           <div class="vr-head">
             <div>
               <h2>Visitor Responses</h2>
-              <p>Sab visitors ke kul likes aur ratings yahan dikhte hain, aur neeche aapke apne diye hue rating, like aur comment bhi.</p>
+              <p>Sab visitors ke kul likes, comments, shares aur ratings yahan dikhte hain, aur neeche aapke apne diye hue rating, like aur comment bhi.</p>
             </div>
             <span class="visitor-pill visitor-counter" hidden><span>Visitors:</span> <strong class="visitor-count"></strong></span>
           </div>
@@ -1002,7 +1061,7 @@
             <button type="button" class="btn btn-ghost" id="vrShareBtn">Summary share karo</button>
             <span class="copy-status" id="vrStatus" aria-live="polite" style="margin-top:0"></span>
           </div>
-          <p class="vr-note">Likes aur ratings ab sab visitors ke totals mein judte hain — har photo ke neeche uske kul likes aur average rating dikhti hai. Comment ka text counter mein store nahi ho sakta, isliye comment abhi sirf aapke device par rehta hai; use Ankit tak bhejne ke liye summary copy/share kar dein. Totals mein har device ka pehla like aur pehli rating gini jaati hai — baad mein like hatane ya rating badalne se kul number nahi badalta.</p>
+          <p class="vr-note">Har photo ke neeche usi jagah uske kul likes, comments, shares aur average rating dikhte hain, aur comments sab visitors ko wahi dikhte hain. Totals mein har device ka pehla like, pehli rating aur pehla share gina jaata hai — baad mein like hatane ya rating badalne se kul number nahi badalta.</p>
         </div>
       </section>
 
@@ -1082,6 +1141,8 @@
           <p class="foot-tagline">This website is all about Ankit&rsquo;s journey &mdash; pahadon, raaston aur sukoon ki kahaniyan.</p>
           <p class="visitor-pill visitor-counter foot-visitors" hidden><span>Visitors:</span> <strong class="visitor-count"></strong></p>
           <p>Safar jaari hai — nayi photos aur pahadon ki kahaniyan Instagram par milti rahengi.</p>
+          <button type="button" class="btn btn-ghost foot-share" id="footShareBtn">Website share karo</button>
+          <span class="copy-status" id="footShareStatus" aria-live="polite"></span>
         </div>
         <a class="insta" href="https://www.instagram.com/_ankit_choudhary_0022/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor"/></svg>
@@ -1098,6 +1159,7 @@
       <div class="lb-top">
         <span class="lb-count" id="lbCount"></span>
         <div class="lb-actions">
+          <button type="button" class="lb-btn" id="lbZoom" aria-label="Photo zoom karo" aria-pressed="false">＋</button>
           <button type="button" class="lb-btn" id="lbPlay" aria-label="Slideshow chalao" aria-pressed="false">▶</button>
           <button type="button" class="lb-btn" id="lbFull" aria-label="Poori screen par dekho">⛶</button>
           <button type="button" class="lb-btn" id="lbClose" aria-label="Band karo">✕</button>
@@ -1111,13 +1173,31 @@
       <div class="lb-cap">
         <span class="place" id="lbPlace"></span>
         <span class="line" id="lbLine"></span>
+        <p class="lb-counts" id="lbCounts" hidden></p>
         <div class="lb-rating" id="lbRating"></div>
         <div class="lb-actions-row">
           <button type="button" class="act-btn like-btn" id="lbLike" aria-pressed="false"></button>
+          <button type="button" class="act-btn comment-btn" id="lbComment" aria-expanded="false"></button>
           <a class="act-btn" id="lbDownload" href="#" download>Download</a>
           <button type="button" class="act-btn" id="lbShare">Share</button>
         </div>
         <span class="comment-status" id="lbShareStatus" aria-live="polite" style="color:#a8d5bc"></span>
+        <div class="lb-comments" id="lbComments" hidden>
+          <ul class="comment-list" id="lbCommentList"></ul>
+          <p class="comment-empty" id="lbCommentEmpty" hidden></p>
+          <form class="comment-form" id="lbCommentForm">
+            <input type="text" id="lbCommentName" maxlength="30" placeholder="Aapka naam (optional)" aria-label="Aapka naam (optional)" autocomplete="name" />
+            <textarea id="lbCommentText" maxlength="300" placeholder="Is photo par apna comment likho…" aria-label="Is photo par apna comment likho"></textarea>
+            <div class="comment-actions">
+              <button type="submit" class="comment-save">Comment post karo</button>
+              <span class="comment-status" id="lbCommentStatus" aria-live="polite" style="color:#a8d5bc"></span>
+            </div>
+          </form>
+        </div>
+        <div class="lb-related" id="lbRelated" hidden>
+          <h3>Isi jagah ki aur photos</h3>
+          <div class="lb-related-row" id="lbRelatedRow"></div>
+        </div>
       </div>
     </div>
 
@@ -1151,22 +1231,51 @@
         var countLine = document.getElementById("countLine");
 
         function visibleCards() {
+          if (typeof galleryGrid !== "undefined" && galleryGrid) {
+            return Array.prototype.slice.call(galleryGrid.children).filter(function (c) {
+              return c.classList && c.classList.contains("card") && !c.hidden;
+            });
+          }
           return cards.filter(function (c) { return !c.hidden; });
         }
         function updateCount() {
           var n = visibleCards().length;
-          countLine.textContent = n + (n === 1 ? " photo" : " photos");
+          countLine.textContent = n === 0
+            ? "Koi photo nahi mili — search ya filter badal kar dekho."
+            : n + (n === 1 ? " photo" : " photos");
+        }
+        /* filter + search + meri pasand + tab — sab ek saath */
+        var filterCat = "all";
+        var searchQ = "";
+        var likedOnly = false;
+        function applyVisibility() {
+          cards.forEach(function (card) {
+            var show = true;
+            if (typeof currentTab !== "undefined" && currentTab && currentTab !== "sab") {
+              show = cardInTab(card, currentTab);
+            } else if (filterCat !== "all") {
+              show = (card.getAttribute("data-cat") || "").split(" ").indexOf(filterCat) !== -1;
+            }
+            if (show && searchQ) {
+              var hay = ((card.getAttribute("data-place") || "") + " " +
+                (card.getAttribute("data-line") || "") + " " +
+                (card.getAttribute("data-key") || "") + " " +
+                (card.getAttribute("data-section") || "")).toLowerCase();
+              show = hay.indexOf(searchQ) !== -1;
+            }
+            if (show && likedOnly) {
+              show = !!(typeof visitor !== "undefined" && visitor && visitor.likes[photoId(card)]);
+            }
+            card.hidden = !show;
+          });
+          updateCount();
         }
         chips.forEach(function (chip) {
           chip.addEventListener("click", function () {
             chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
             chip.setAttribute("aria-pressed", "true");
-            var f = chip.getAttribute("data-filter");
-            cards.forEach(function (card) {
-              var cats = (card.getAttribute("data-cat") || "").split(" ");
-              card.hidden = !(f === "all" || cats.indexOf(f) !== -1);
-            });
-            updateCount();
+            filterCat = chip.getAttribute("data-filter");
+            applyVisibility();
           });
         });
         updateCount();
@@ -1244,10 +1353,10 @@
             highlightsSection.hidden = false;
             galleryTitle.textContent = "Safar ki photos";
             galleryGrid.classList.remove("few");
+            filterCat = "all";
             chips.forEach(function (c) {
               c.setAttribute("aria-pressed", c.getAttribute("data-filter") === "all" ? "true" : "false");
             });
-            cards.forEach(function (card) { card.hidden = false; });
             document.title = "Ankit Travel Diaries";
           } else {
             var page = TAB_PAGES[key];
@@ -1262,14 +1371,17 @@
             document.getElementById("pageDesc").textContent = page.desc;
             galleryTitle.textContent = page.gallery;
             var shown = 0;
-            cards.forEach(function (card) {
-              card.hidden = !cardInTab(card, key);
-              if (!card.hidden) shown++;
-            });
+            cards.forEach(function (card) { if (cardInTab(card, key)) shown++; });
             galleryGrid.classList.toggle("few", shown <= 2);
             document.title = page.title + " — Ankit Travel Diaries";
           }
-          updateCount();
+          searchQ = "";
+          likedOnly = false;
+          var sb = document.getElementById("searchBox");
+          if (sb) sb.value = "";
+          var lf = document.getElementById("likedFilter");
+          if (lf) lf.setAttribute("aria-pressed", "false");
+          applyVisibility();
           if (opts.push) {
             var hash = key === "sab" ? "#sab" : "#tab-" + key;
             try { history.pushState(null, "", hash); }
@@ -1297,6 +1409,7 @@
           return null;
         }
         window.addEventListener("hashchange", function () {
+          if ((location.hash || "").indexOf("#photo-") === 0) return;
           var key = tabFromHash();
           if (key && key !== currentTab) activateTab(key, { scroll: true });
         });
@@ -1313,7 +1426,7 @@
 
         /* ---------- rating / like / comment (visitor ke device par save) ---------- */
         var STORE_KEY = "ankit-diaries-visitor-v1";
-        var visitor = { ratings: {}, likes: {}, comments: {}, aggSent: {} };
+        var visitor = { ratings: {}, likes: {}, comments: {}, aggSent: {}, name: "", commentPosted: {} };
         try {
           var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
           if (saved && typeof saved === "object") {
@@ -1321,6 +1434,8 @@
             if (saved.likes) visitor.likes = saved.likes;
             if (saved.comments) visitor.comments = saved.comments;
             if (saved.aggSent) visitor.aggSent = saved.aggSent;
+            if (saved.name) visitor.name = saved.name;
+            if (saved.commentPosted) visitor.commentPosted = saved.commentPosted;
           }
         } catch (e) { /* storage band hai to is visit ke liye memory mein rahega */ }
         function saveVisitor() {
@@ -1444,11 +1559,15 @@
           });
         }
         function sendAggLike(id, priority) {
-          aggSendOnce("like:" + id, "like-" + id, priority, function () { paintAggCard(id); });
+          aggSendOnce("like:" + id, "like-" + id, priority, function () { paintAggCard(id); paintCountButtons(id); });
           aggSendOnce("like-total:" + id, "total-likes", priority, function () { paintAggTotals(); });
         }
+        function sendAggShare(id, priority) {
+          aggSendOnce("share:" + id, "share-" + id, priority, function () { paintAggCard(id); paintCountButtons(id); });
+          aggSendOnce("share-total:" + id, "total-shares", priority, function () { paintAggTotals(); });
+        }
         function sendAggRating(id, value, priority) {
-          aggSendOnce("rating:" + id, "rating" + value + "-" + id, priority, function () { paintAggCard(id); });
+          aggSendOnce("rating:" + id, "rating" + value + "-" + id, priority, function () { paintAggCard(id); paintLbCounts(); });
           aggSendOnce("rating-total:" + id, "total-ratings", priority, function () { paintAggTotals(); });
         }
 
@@ -1538,8 +1657,31 @@
         function paintLikeBtn(btn, id) {
           var liked = !!(id && visitor.likes[id]);
           btn.setAttribute("aria-pressed", liked ? "true" : "false");
-          btn.querySelector(".act-label").textContent = liked ? "Liked" : "Like";
-          btn.setAttribute("aria-label", (liked ? "Like hatayo: " : "Like karo: ") + (placeById[id] || "photo"));
+          var n = aggCache["like-" + id];
+          btn.querySelector(".act-label").textContent =
+            (liked ? "Liked" : "Like") + (n !== undefined ? " · " + n.toLocaleString("en-IN") : "");
+          btn.setAttribute("aria-label", (liked ? "Like hatayo: " : "Like karo: ") + (placeById[id] || "photo") +
+            (n !== undefined ? " (" + n + " likes)" : ""));
+        }
+        /* har photo ke buttons par usi photo ke counts (card + lightbox sync) */
+        function paintCountButtons(id) {
+          if (!id) return;
+          Array.prototype.forEach.call(document.querySelectorAll('[data-like-for="' + id + '"]'), function (b) { paintLikeBtn(b, id); });
+          Array.prototype.forEach.call(document.querySelectorAll('[data-comment-for="' + id + '"]'), function (b) {
+            var label = b.querySelector(".act-label");
+            if (label) label.textContent = "Comments (" + (commentsLoaded ? commentCount(id).toLocaleString("en-IN") : "…") + ")";
+            b.setAttribute("aria-label", (placeById[id] || "Photo") + " ke comments dekho aur likho" +
+              (commentsLoaded ? " (" + commentCount(id) + " comments)" : ""));
+          });
+          Array.prototype.forEach.call(document.querySelectorAll('[data-share-for="' + id + '"]'), function (b) {
+            var n = aggCache["share-" + id];
+            var label = b.querySelector(".act-label");
+            if (label) label.textContent = "Share" + (n !== undefined ? " · " + n.toLocaleString("en-IN") : "");
+          });
+          paintLbCounts();
+        }
+        function paintAllCountButtons() {
+          cards.forEach(function (card) { paintCountButtons(photoId(card)); });
         }
         function paintAllLikes() {
           Array.prototype.forEach.call(document.querySelectorAll("[data-like-for]"), function (btn) {
@@ -1552,6 +1694,7 @@
           else { visitor.likes[id] = true; sendAggLike(id, 0); }
           saveVisitor();
           paintAllLikes();
+          if (likedOnly) applyVisibility();
           updateSummary();
         }
         function makeActBtn(cls, svg, label) {
@@ -1563,14 +1706,18 @@
           return b;
         }
 
-        /* ---------- share (photo file share, warna download) ---------- */
+        /* ---------- share (photo ka apna link + file share, warna download) ---------- */
+        var SITE_URL = "https://ankit77454.github.io/";
+        function photoLink(card) { return SITE_URL + "#photo-" + photoId(card); }
         function sharePhoto(card, statusEl) {
           var place = card.getAttribute("data-place") || "Photo";
           var line = card.getAttribute("data-line") || "";
           var src = card.querySelector("img").getAttribute("src");
           var fileName = "ankit-travel-diaries-" + photoFile(card);
           var title = "Ankit Travel Diaries — " + place;
-          var text = "Ankit Travel Diaries ki ye photo dekho: " + place + (line ? " — " + line : "");
+          var link = photoLink(card);
+          var text = "Ankit Travel Diaries ki ye photo dekho: " + place + (line ? " — " + line : "") + "\n" + link;
+          sendAggShare(photoId(card), 0);
           function setStatus(msg) { if (statusEl) statusEl.textContent = msg || ""; }
           function fallbackDownload() {
             var a = document.createElement("a");
@@ -1583,7 +1730,7 @@
           }
           function shareTextOnly() {
             if (!navigator.share) { fallbackDownload(); return; }
-            navigator.share({ title: title, text: text }).then(function () {
+            navigator.share({ title: title, text: text, url: link }).then(function () {
               setStatus("");
             }, function (err) {
               if (err && err.name === "AbortError") setStatus("");
@@ -1596,7 +1743,7 @@
           fetch(src).then(function (res) { return res.blob(); }).then(function (blob) {
             var file = new File([blob], fileName, { type: blob.type || "image/jpeg" });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              return navigator.share({ files: [file], title: title, text: text }).then(function () {
+              return navigator.share({ files: [file], title: title, text: text, url: link }).then(function () {
                 setStatus("");
               }, function (err) {
                 if (err && err.name === "AbortError") setStatus("");
@@ -1607,10 +1754,250 @@
           }).catch(function () { shareTextOnly(); });
         }
 
+
+        /* ---------- shared comments (sab visitors ko dikhte hain) ----------
+           Free JSON store bina account: api.restful-api.dev par ek object
+           {comments: {photoId: [{name, text, ts}]}} rakha hai (live test:
+           npoint create 500 de raha tha, jsonblob Cloudflare se block tha,
+           ye service CORS ke saath GET/PUT dono par kaam karti hai).
+           Comment post: pehle fresh GET, phir append karke PUT, fail ho to
+           ek baar retry. Render hamesha textContent se — HTML escape pakka. */
+        var COMMENTS_URL = "https://api.restful-api.dev/objects/ff808181a2289a8e01a2a39c2b157bc5";
+        var sharedComments = {};
+        var commentsLoaded = false;
+        var commentsFailed = false;
+        var commentPanels = {};
+        var lastCommentsFetch = 0;
+        var commentsFetching = false;
+        function commentCount(id) {
+          var arr = sharedComments[id];
+          return Array.isArray(arr) ? arr.length : 0;
+        }
+        function totalCommentCount() {
+          var n = 0;
+          Object.keys(sharedComments).forEach(function (k) { n += commentCount(k); });
+          return n;
+        }
+        function sanitizeComments(data) {
+          var out = {};
+          if (!data || typeof data !== "object") return out;
+          Object.keys(data).forEach(function (id) {
+            if (!Array.isArray(data[id])) return;
+            out[id] = data[id].filter(function (c) {
+              return c && typeof c.text === "string" && c.text.trim();
+            }).slice(-200).map(function (c) {
+              return {
+                name: String(c.name || "Visitor").slice(0, 30),
+                text: String(c.text).slice(0, 300),
+                ts: typeof c.ts === "number" ? c.ts : 0
+              };
+            });
+          });
+          return out;
+        }
+        function commentsRequest(method, body, cb) {
+          if (!window.fetch) { cb(null); return; }
+          var opts = { method: method, headers: { "Content-Type": "application/json" } };
+          if (body) opts.body = JSON.stringify(body);
+          var timer = null;
+          if (window.AbortController) {
+            var ctrl = new AbortController();
+            opts.signal = ctrl.signal;
+            timer = setTimeout(function () { ctrl.abort(); }, 9000);
+          }
+          fetch(COMMENTS_URL, opts).then(function (res) {
+            if (timer) clearTimeout(timer);
+            if (!res.ok) throw new Error("comments");
+            return res.json();
+          }).then(function (data) {
+            cb(data && data.data ? sanitizeComments(data.data.comments) : null);
+          }).catch(function () {
+            if (timer) clearTimeout(timer);
+            cb(null);
+          });
+        }
+        function applyComments(data) {
+          sharedComments = data;
+          commentsLoaded = true;
+          commentsFailed = false;
+          lastCommentsFetch = Date.now();
+          paintAllCommentPanels();
+          paintAllCountButtons();
+          cards.forEach(function (card) { paintAggCard(photoId(card)); });
+          paintAggTotals();
+          paintLbComments();
+        }
+        function refreshComments(force) {
+          if (commentsFetching) return;
+          if (!force && commentsLoaded && Date.now() - lastCommentsFetch < 20000) return;
+          commentsFetching = true;
+          commentsRequest("GET", null, function (data) {
+            commentsFetching = false;
+            if (data) {
+              applyComments(data);
+            } else if (!commentsLoaded) {
+              commentsFailed = true;
+              paintAllCommentPanels();
+              paintLbComments();
+            }
+          });
+        }
+        function formatWhen(ts) {
+          if (!ts) return "";
+          try {
+            return new Date(ts).toLocaleDateString("hi-IN", { day: "numeric", month: "short", year: "numeric" });
+          } catch (e) { return ""; }
+        }
+        function renderCommentList(listEl, emptyEl, id) {
+          if (!listEl) return;
+          listEl.innerHTML = "";
+          var arr = sharedComments[id] || [];
+          arr.forEach(function (c) {
+            var li = document.createElement("li");
+            li.className = "comment-item";
+            var who = document.createElement("span");
+            who.className = "who";
+            who.textContent = c.name || "Visitor";
+            var when = formatWhen(c.ts);
+            if (when) {
+              var w = document.createElement("span");
+              w.className = "when";
+              w.textContent = " · " + when;
+              who.appendChild(w);
+            }
+            li.appendChild(who);
+            li.appendChild(document.createTextNode(c.text));
+            listEl.appendChild(li);
+          });
+          var legacy = (typeof visitor !== "undefined" && visitor && visitor.comments[id] && !visitor.commentPosted[id])
+            ? visitor.comments[id] : "";
+          if (legacy) {
+            var li2 = document.createElement("li");
+            li2.className = "comment-item";
+            var who2 = document.createElement("span");
+            who2.className = "who";
+            who2.textContent = "Aapka purana comment (sirf is device par)";
+            li2.appendChild(who2);
+            li2.appendChild(document.createTextNode(legacy));
+            var hint = document.createElement("span");
+            hint.className = "who";
+            hint.style.textTransform = "none";
+            hint.style.letterSpacing = "0";
+            hint.textContent = "Sabko dikhane ke liye neeche dobara post kar dein.";
+            li2.appendChild(hint);
+            listEl.appendChild(li2);
+          }
+          if (emptyEl) {
+            emptyEl.hidden = arr.length > 0 || !!legacy;
+            emptyEl.textContent = commentsFailed && !commentsLoaded
+              ? "Comments abhi load nahi ho paye — thodi der mein dobara try karo."
+              : commentsLoaded
+                ? "Abhi is photo par koi comment nahi hai — pehla comment aapka ho sakta hai."
+                : "Comments load ho rahe hain…";
+          }
+        }
+        function paintCommentPanel(id) {
+          var panel = commentPanels[id];
+          if (panel) renderCommentList(panel.list, panel.empty, id);
+        }
+        function paintAllCommentPanels() {
+          Object.keys(commentPanels).forEach(paintCommentPanel);
+        }
+        var BAD_WORDS = ["madarchod", "bhenchod", "behenchod", "chutiya", "gandu", "randi", "fuck", "bitch", "asshole", "bastard"];
+        function validateComment(text) {
+          if (!text) return "Pehle kuch likho, phir post karo.";
+          if (/(https?:\/\/|www\.|\.com\b|\.in\b|\.net\b)/i.test(text)) return "Comment mein link nahi chalega — sirf apni baat likho.";
+          var low = text.toLowerCase();
+          for (var i = 0; i < BAD_WORDS.length; i++) {
+            if (low.indexOf(BAD_WORDS[i]) !== -1) return "Gaali wala comment post nahi hoga — pyaar se likho.";
+          }
+          return null;
+        }
+        function postComment(id, name, text, cb) {
+          var attempts = 0;
+          function attempt() {
+            attempts++;
+            commentsRequest("GET", null, function (fresh) {
+              if (!fresh) {
+                if (attempts < 2) { attempt(); return; }
+                cb(false); return;
+              }
+              if (!Array.isArray(fresh[id])) fresh[id] = [];
+              fresh[id].push({ name: name, text: text, ts: Date.now() });
+              if (fresh[id].length > 200) fresh[id] = fresh[id].slice(-200);
+              commentsRequest("PUT", {
+                name: "ankit-travel-diaries-comments",
+                data: { comments: fresh }
+              }, function (saved) {
+                if (saved) { applyComments(saved); cb(true); }
+                else if (attempts < 2) attempt();
+                else cb(false);
+              });
+            });
+          }
+          attempt();
+        }
+        function postCommentFrom(id, rawName, rawText, statusEl, btn, onOk) {
+          var text = (rawText || "").trim().slice(0, 300);
+          var name = (rawName || "").trim().slice(0, 30) || "Visitor";
+          var err = validateComment(text);
+          if (err) { statusEl.textContent = err; return; }
+          btn.disabled = true;
+          statusEl.textContent = "Post ho raha hai…";
+          postComment(id, name, text, function (ok) {
+            btn.disabled = false;
+            if (ok) {
+              visitor.name = name === "Visitor" ? visitor.name : name;
+              visitor.comments[id] = text;
+              visitor.commentPosted[id] = true;
+              saveVisitor();
+              statusEl.textContent = "Comment post ho gaya — sabko dikhega.";
+              updateSummary();
+              if (onOk) onOk();
+            } else {
+              statusEl.textContent = "Comment post nahi ho paya — net check karke dobara try karo.";
+            }
+          });
+        }
+        /* lightbox ke counts (usi photo ke) */
+        function paintLbCounts() {
+          var el = document.getElementById("lbCounts");
+          if (!el || typeof currentCard !== "function") return;
+          var card = currentCard();
+          if (!card) { el.hidden = true; return; }
+          var id = photoId(card);
+          var likes = aggCache["like-" + id];
+          var shares = aggCache["share-" + id];
+          var count = 0, sum = 0, v;
+          for (v = 1; v <= 5; v++) {
+            var b = aggCache["rating" + v + "-" + id] || 0;
+            count += b; sum += v * b;
+          }
+          var parts = [];
+          if (likes !== undefined) parts.push("♥ " + likes.toLocaleString("en-IN") + (likes === 1 ? " like" : " likes"));
+          if (commentsLoaded) parts.push("💬 " + commentCount(id).toLocaleString("en-IN") + (commentCount(id) === 1 ? " comment" : " comments"));
+          if (shares !== undefined) parts.push("↗ " + shares.toLocaleString("en-IN") + (shares === 1 ? " share" : " shares"));
+          if (count) parts.push("★ " + (sum / count).toFixed(1) + " average (" + count.toLocaleString("en-IN") + (count === 1 ? " rating)" : " ratings)"));
+          el.textContent = parts.join("  ·  ");
+          el.hidden = !parts.length;
+        }
+        function paintLbComments() {
+          var card = typeof currentCard === "function" ? currentCard() : null;
+          if (!card) return;
+          renderCommentList(document.getElementById("lbCommentList"),
+            document.getElementById("lbCommentEmpty"), photoId(card));
+        }
+
         /* ---------- har card par rating + like + comment + download + share ---------- */
         cards.forEach(function (card) {
           var id = photoId(card);
           var place = card.getAttribute("data-place") || "Photo";
+          var cardImg = card.querySelector("img");
+          if (cardImg.complete && cardImg.naturalWidth) cardImg.classList.add("loaded");
+          else {
+            cardImg.addEventListener("load", function () { cardImg.classList.add("loaded"); });
+            cardImg.addEventListener("error", function () { cardImg.classList.add("loaded"); });
+          }
 
           var ratingDiv = document.createElement("div");
           ratingDiv.className = "rating";
@@ -1628,9 +2015,10 @@
           likeBtn.addEventListener("click", function () { toggleLike(id); });
           actions.appendChild(likeBtn);
 
-          var commentBtn = makeActBtn("comment-btn", COMMENT_SVG, "Comment");
+          var commentBtn = makeActBtn("comment-btn", COMMENT_SVG, "Comments (…)");
+          commentBtn.setAttribute("data-comment-for", id);
           commentBtn.setAttribute("aria-expanded", "false");
-          commentBtn.setAttribute("aria-label", place + " par comment likho");
+          commentBtn.setAttribute("aria-label", place + " ke comments dekho aur likho");
           actions.appendChild(commentBtn);
 
           var dl = document.createElement("a");
@@ -1642,13 +2030,14 @@
           actions.appendChild(dl);
 
           var shareBtn = makeActBtn("share-btn", SHARE_SVG, "Share");
+          shareBtn.setAttribute("data-share-for", id);
           shareBtn.setAttribute("aria-label", place + " ki photo share karo");
           actions.appendChild(shareBtn);
 
           var aggLine = document.createElement("p");
           aggLine.className = "agg-line";
           aggLine.hidden = true;
-          aggLine.setAttribute("aria-label", place + " — sab visitors ke kul likes aur average rating");
+          aggLine.setAttribute("aria-label", place + " — sab visitors ke kul likes, comments, shares aur average rating");
           card.appendChild(aggLine);
           aggEls[id] = aggLine;
 
@@ -1658,73 +2047,48 @@
           card.appendChild(status);
           shareBtn.addEventListener("click", function () { sharePhoto(card, status); });
 
-          var savedComment = document.createElement("p");
-          savedComment.className = "saved-comment";
-          savedComment.hidden = true;
-          card.appendChild(savedComment);
-
-          var box = document.createElement("div");
-          box.className = "comment-box";
-          box.hidden = true;
-          var taId = "comment-" + id;
-          box.innerHTML =
-            '<label for="' + taId + '"></label>' +
-            '<textarea id="' + taId + '" maxlength="300" placeholder="Is photo par apna comment likho…"></textarea>' +
+          var panel = document.createElement("div");
+          panel.className = "comment-panel";
+          panel.hidden = true;
+          panel.innerHTML =
+            '<ul class="comment-list"></ul>' +
+            '<p class="comment-empty" hidden></p>' +
+            '<form class="comment-form">' +
+            '<input type="text" maxlength="30" placeholder="Aapka naam (optional)" autocomplete="name" />' +
+            '<textarea maxlength="300" placeholder="Is photo par apna comment likho…"></textarea>' +
             '<div class="comment-actions">' +
-            '<button type="button" class="comment-save">Comment save karo</button>' +
-            '<button type="button" class="comment-delete" hidden>Comment hatayo</button>' +
-            '<span class="comment-status" aria-live="polite"></span></div>';
-          box.querySelector("label").textContent = place + " par aapka comment";
-          card.appendChild(box);
-          var textarea = box.querySelector("textarea");
-          var saveBtn = box.querySelector(".comment-save");
-          var deleteBtn = box.querySelector(".comment-delete");
-          var cStatus = box.querySelector(".comment-status");
-
-          function paintComment() {
-            var text = visitor.comments[id] || "";
-            commentBtn.classList.toggle("has-comment", !!text);
-            deleteBtn.hidden = !text;
-            if (text) {
-              savedComment.hidden = false;
-              savedComment.innerHTML = '<span class="who">Aapka comment</span>';
-              savedComment.appendChild(document.createTextNode(text));
-            } else {
-              savedComment.hidden = true;
-              savedComment.textContent = "";
-            }
-          }
+            '<button type="submit" class="comment-save">Comment post karo</button>' +
+            '<span class="comment-status" aria-live="polite"></span></div></form>';
+          panel.querySelector("input").setAttribute("aria-label", "Aapka naam (optional)");
+          panel.querySelector("textarea").setAttribute("aria-label", place + " par apna comment likho");
+          card.appendChild(panel);
+          commentPanels[id] = {
+            list: panel.querySelector(".comment-list"),
+            empty: panel.querySelector(".comment-empty")
+          };
+          var nameInput = panel.querySelector("input");
+          var textarea = panel.querySelector("textarea");
+          var postBtn = panel.querySelector(".comment-save");
+          var cStatus = panel.querySelector(".comment-status");
           commentBtn.addEventListener("click", function () {
-            var open = box.hidden;
-            box.hidden = !open;
+            var open = panel.hidden;
+            panel.hidden = !open;
             commentBtn.setAttribute("aria-expanded", open ? "true" : "false");
             if (open) {
-              textarea.value = visitor.comments[id] || "";
-              cStatus.textContent = "";
+              nameInput.value = visitor.name || "";
+              paintCommentPanel(id);
+              refreshComments();
               textarea.focus();
             }
           });
-          saveBtn.addEventListener("click", function () {
-            var text = textarea.value.trim();
-            if (!text) { cStatus.textContent = "Pehle kuch likho, phir save karo."; textarea.focus(); return; }
-            visitor.comments[id] = text;
-            saveVisitor();
-            paintComment();
-            updateSummary();
-            box.hidden = true;
-            commentBtn.setAttribute("aria-expanded", "false");
-            status.textContent = "Comment save ho gaya — aapke device par.";
+          panel.querySelector("form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            postCommentFrom(id, nameInput.value, textarea.value, cStatus, postBtn, function () {
+              textarea.value = "";
+              status.textContent = "Comment post ho gaya — sabko isi photo ke neeche dikhega.";
+            });
           });
-          deleteBtn.addEventListener("click", function () {
-            delete visitor.comments[id];
-            saveVisitor();
-            paintComment();
-            updateSummary();
-            box.hidden = true;
-            commentBtn.setAttribute("aria-expanded", "false");
-            status.textContent = "Comment hata diya gaya.";
-          });
-          paintComment();
+          paintCommentPanel(id);
         });
         paintAllLikes();
 
@@ -1733,7 +2097,16 @@
         function paintAggCard(id) {
           var el = aggEls[id];
           var d = aggCardData[id];
-          if (!el || !d || !d.loaded) return;
+          if (!el) return;
+          if (!d || !d.loaded) {
+            /* counters load na hon to bhi comment count usi photo par dikhe */
+            if (commentsLoaded) {
+              el.textContent = "💬 " + commentCount(id).toLocaleString("en-IN") +
+                (commentCount(id) === 1 ? " comment" : " comments");
+              el.hidden = false;
+            }
+            return;
+          }
           if (aggCache["like-" + id] !== undefined) d.likes = aggCache["like-" + id];
           var count = 0, sum = 0, v;
           for (v = 1; v <= 5; v++) {
@@ -1742,36 +2115,41 @@
             count += d.buckets[v] || 0;
             sum += v * (d.buckets[v] || 0);
           }
+          if (aggCache["share-" + id] !== undefined) d.shares = aggCache["share-" + id];
           el.innerHTML = "";
-          var heart = document.createElement("span");
-          heart.className = "heart-text";
-          heart.textContent = "♥ ";
-          el.appendChild(heart);
-          el.appendChild(document.createTextNode(
-            d.likes.toLocaleString("en-IN") + (d.likes === 1 ? " like" : " likes") + "  ·  "));
-          var star = document.createElement("span");
-          star.className = "stars-text";
-          star.textContent = "★ ";
-          el.appendChild(star);
-          el.appendChild(document.createTextNode(count
+          function seg(cls, symbol, text) {
+            var sp = document.createElement("span");
+            sp.className = cls;
+            sp.textContent = symbol + " ";
+            el.appendChild(sp);
+            el.appendChild(document.createTextNode(text));
+          }
+          seg("heart-text", "♥", d.likes.toLocaleString("en-IN") + (d.likes === 1 ? " like" : " likes") + "  ·  ");
+          seg("comment-text", "💬", (commentsLoaded
+            ? commentCount(id).toLocaleString("en-IN") + (commentCount(id) === 1 ? " comment" : " comments")
+            : "… comments") + "  ·  ");
+          seg("share-text", "↗", (d.shares || 0).toLocaleString("en-IN") + ((d.shares || 0) === 1 ? " share" : " shares") + "  ·  ");
+          seg("stars-text", "★", count
             ? (sum / count).toFixed(1) + " average (" + count.toLocaleString("en-IN") +
               (count === 1 ? " rating)" : " ratings)")
-            : "abhi koi rating nahi"));
+            : "abhi koi rating nahi");
           el.hidden = false;
+          paintCountButtons(id);
         }
         function loadAggCard(card) {
           var id = photoId(card);
           if (aggCardData[id]) return;
-          var d = { likes: 0, buckets: [0, 0, 0, 0, 0, 0], loaded: false };
+          var d = { likes: 0, shares: 0, buckets: [0, 0, 0, 0, 0, 0], loaded: false };
           aggCardData[id] = d;
-          var keys = ["like-" + id];
+          var keys = ["like-" + id, "share-" + id];
           for (var v = 1; v <= 5; v++) keys.push("rating" + v + "-" + id);
           var left = keys.length, failed = false;
           keys.forEach(function (key, idx) {
             aggGet(key, 1, function (val) {
               if (val === null) failed = true;
               else if (idx === 0) d.likes = val;
-              else d.buckets[idx] = val;
+              else if (idx === 1) d.shares = val;
+              else d.buckets[idx - 1] = val;
               if (--left === 0 && !failed) {
                 d.loaded = true;
                 paintAggCard(id);
@@ -1797,12 +2175,17 @@
         function paintAggTotals() {
           var likes = aggCache["total-likes"];
           var ratings = aggCache["total-ratings"];
-          if (likes === undefined || ratings === undefined) return;
+          if (likes === undefined && ratings === undefined && !commentsLoaded) return;
           var box = document.getElementById("vrAll");
           var stats = document.getElementById("vrAllStats");
           if (!box || !stats) return;
           stats.innerHTML = "";
-          [[likes, "kul likes"], [ratings, "kul ratings"]].forEach(function (pair) {
+          var pairs = [];
+          if (likes !== undefined) pairs.push([likes, "kul likes"]);
+          if (commentsLoaded) pairs.push([totalCommentCount(), "kul comments"]);
+          if (aggCache["total-shares"] !== undefined) pairs.push([aggCache["total-shares"], "kul shares"]);
+          if (ratings !== undefined) pairs.push([ratings, "kul ratings"]);
+          pairs.forEach(function (pair) {
             var el = document.createElement("span");
             el.className = "vr-stat";
             el.textContent = pair[0].toLocaleString("en-IN") + " " + pair[1];
@@ -1812,6 +2195,79 @@
         }
         aggGet("total-likes", 1, function (val) { if (val !== null) paintAggTotals(); });
         aggGet("total-ratings", 1, function (val) { if (val !== null) paintAggTotals(); });
+        aggGet("total-shares", 1, function (val) { if (val !== null) paintAggTotals(); });
+        refreshComments(true);
+
+
+        /* ---------- search, meri pasand, sort ---------- */
+        var searchBox = document.getElementById("searchBox");
+        if (searchBox) searchBox.addEventListener("input", function () {
+          searchQ = searchBox.value.trim().toLowerCase();
+          applyVisibility();
+        });
+        var likedFilterBtn = document.getElementById("likedFilter");
+        if (likedFilterBtn) likedFilterBtn.addEventListener("click", function () {
+          likedOnly = !likedOnly;
+          likedFilterBtn.setAttribute("aria-pressed", likedOnly ? "true" : "false");
+          applyVisibility();
+          if (likedOnly && !visibleCards().length) {
+            countLine.textContent = "Abhi koi photo like nahi ki — dil wale button se like karo, wo yahan dikhegi.";
+          }
+        });
+        var sortSelect = document.getElementById("sortSelect");
+        function reorderCards(list) {
+          list.forEach(function (card) { galleryGrid.appendChild(card); });
+          applyVisibility();
+        }
+        function sortByScore(scoreFn) {
+          var sorted = cards.slice().sort(function (a, b) {
+            return scoreFn(photoId(b)) - scoreFn(photoId(a));
+          });
+          reorderCards(sorted);
+        }
+        if (sortSelect) sortSelect.addEventListener("change", function () {
+          var mode = sortSelect.value;
+          if (mode === "default") { reorderCards(cards.slice()); return; }
+          if (mode === "commented") {
+            if (commentsLoaded) { sortByScore(commentCount); return; }
+            countLine.textContent = "Comments load ho rahe hain…";
+            commentsRequest("GET", null, function (data) {
+              if (data) applyComments(data);
+              sortByScore(commentCount);
+            });
+            return;
+          }
+          if (mode === "liked") {
+            countLine.textContent = "Likes load ho rahe hain…";
+            var leftL = cards.length;
+            cards.forEach(function (card) {
+              aggGet("like-" + photoId(card), 1, function () {
+                if (--leftL === 0) sortByScore(function (id) { return aggCache["like-" + id] || 0; });
+              });
+            });
+            return;
+          }
+          if (mode === "rated") {
+            countLine.textContent = "Ratings load ho rahi hain — thoda time lagega…";
+            var keys = [];
+            cards.forEach(function (card) {
+              for (var v = 1; v <= 5; v++) keys.push("rating" + v + "-" + photoId(card));
+            });
+            var leftR = keys.length;
+            keys.forEach(function (key) {
+              aggGet(key, 2, function () {
+                if (--leftR === 0) sortByScore(function (id) {
+                  var c = 0, sum = 0;
+                  for (var v = 1; v <= 5; v++) {
+                    var b = aggCache["rating" + v + "-" + id] || 0;
+                    c += b; sum += v * b;
+                  }
+                  return c ? (sum / c) + c / 1000 : 0;
+                });
+              });
+            });
+          }
+        });
 
         var aggMostStarted = false;
         function loadMostLiked() {
@@ -1902,17 +2358,74 @@
           var c = currentCard();
           if (c) sharePhoto(c, document.getElementById("lbShareStatus"));
         });
+        var lbComment = document.getElementById("lbComment");
+        lbComment.innerHTML = COMMENT_SVG + '<span class="act-label">Comments (…)</span>';
+        lbComment.addEventListener("click", function () {
+          var panel = document.getElementById("lbComments");
+          var open = panel.hidden;
+          panel.hidden = !open;
+          lbComment.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) {
+            document.getElementById("lbCommentName").value = visitor.name || "";
+            paintLbComments();
+            refreshComments();
+          }
+        });
+        document.getElementById("lbCommentForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var c = currentCard();
+          if (!c) return;
+          var textEl = document.getElementById("lbCommentText");
+          postCommentFrom(photoId(c), document.getElementById("lbCommentName").value,
+            textEl.value, document.getElementById("lbCommentStatus"),
+            e.target.querySelector(".comment-save"), function () { textEl.value = ""; });
+        });
+        function paintRelated(card) {
+          var wrap = document.getElementById("lbRelated");
+          var row = document.getElementById("lbRelatedRow");
+          var key = card.getAttribute("data-key");
+          var section = card.getAttribute("data-section");
+          var related = cards.filter(function (c) {
+            return c !== card && ((key && c.getAttribute("data-key") === key) ||
+              (section && c.getAttribute("data-section") === section));
+          }).slice(0, 6);
+          row.innerHTML = "";
+          related.forEach(function (c) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.setAttribute("aria-label", (c.getAttribute("data-place") || "Photo") + " ki photo kholo");
+            var img = document.createElement("img");
+            img.src = c.querySelector("img").getAttribute("src");
+            img.alt = "";
+            img.loading = "lazy";
+            b.appendChild(img);
+            b.addEventListener("click", function () {
+              if (c.hidden) { activateTab("sab", {}); }
+              var vis = visibleCards();
+              show(vis.indexOf(c));
+            });
+            row.appendChild(b);
+          });
+          wrap.hidden = !related.length;
+        }
         /* rating/like/share karte waqt slideshow ruk jaye */
         document.querySelector(".lb-cap").addEventListener("click", function () { setSlideshow(false); });
         function paintLbActions(card) {
           var id = photoId(card);
           lbLike.setAttribute("data-like-for", id);
+          lbComment.setAttribute("data-comment-for", id);
+          lbShare.setAttribute("data-share-for", id);
           paintLikeBtn(lbLike, id);
           lbDownload.href = card.querySelector("img").getAttribute("src");
           lbDownload.setAttribute("download", "ankit-travel-diaries-" + photoFile(card));
           lbDownload.setAttribute("aria-label", (card.getAttribute("data-place") || "Photo") + " ki photo download karo");
           lbShare.setAttribute("aria-label", (card.getAttribute("data-place") || "Photo") + " ki photo share karo");
           document.getElementById("lbShareStatus").textContent = "";
+          document.getElementById("lbCommentStatus").textContent = "";
+          loadAggCard(card);
+          paintCountButtons(id);
+          paintLbComments();
+          paintRelated(card);
           lbRatingPaint();
         }
 
@@ -2115,6 +2628,22 @@
           } else copySummary(statusEl);
         });
 
+        document.getElementById("footShareBtn").addEventListener("click", function () {
+          var statusEl = document.getElementById("footShareStatus");
+          var text = "Ankit Travel Diaries — pahadon, raaston aur sukoon ki photos: " + SITE_URL;
+          if (navigator.share) {
+            navigator.share({ title: "Ankit Travel Diaries", text: text, url: SITE_URL }).then(function () {
+              statusEl.textContent = "";
+            }, function (err) {
+              if (!err || err.name !== "AbortError") statusEl.textContent = SITE_URL;
+            });
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              statusEl.textContent = "Link copy ho gaya — kahin bhi bhej dein.";
+            }, function () { statusEl.textContent = SITE_URL; });
+          } else statusEl.textContent = SITE_URL;
+        });
+
         /* ---------- visitor counter (free counter API, session mein ek baar) ---------- */
         (function visitorCounter() {
           var counted = false;
@@ -2153,7 +2682,9 @@
           lbPlace.textContent = card.getAttribute("data-place") || "";
           lbLine.textContent = card.getAttribute("data-line") || "";
           lbCount.textContent = (current + 1) + " / " + vis.length;
+          resetZoom();
           paintLbActions(card);
+          try { history.replaceState(null, "", "#photo-" + photoId(card)); } catch (e) {}
         }
         function open(card) {
           lastFocus = document.activeElement;
@@ -2169,17 +2700,38 @@
           lb.classList.remove("open");
           document.body.style.overflow = "";
           lbImg.removeAttribute("src");
+          resetZoom();
+          try {
+            history.replaceState(null, "", currentTab === "sab" ? "#sab" : "#tab-" + currentTab);
+          } catch (e) {}
           if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
         cards.forEach(function (card) {
           card.querySelector(".card-open").addEventListener("click", function () { open(card); });
         });
+        /* photo ka apna link: #photo-<id> se seedha wahi photo khule */
+        (function openFromPhotoHash() {
+          var h = location.hash || "";
+          if (h.indexOf("#photo-") !== 0) return;
+          var id = h.slice(7);
+          var card = null;
+          cards.forEach(function (c) { if (photoId(c) === id) card = c; });
+          if (card) {
+            if (card.hidden) activateTab("sab", {});
+            open(card);
+          }
+        })();
         document.getElementById("lbClose").addEventListener("click", close);
         document.getElementById("lbPrev").addEventListener("click", function () { show(current - 1); });
         document.getElementById("lbNext").addEventListener("click", function () { show(current + 1); });
         lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
         document.addEventListener("keydown", function (e) {
           if (!lb.classList.contains("open")) return;
+          var tag = e.target && e.target.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+            if (e.key === "Escape") close();
+            return;
+          }
           if (e.target && e.target.closest && e.target.closest(".stars")) {
             if (e.key === "Escape") close();
             return;
@@ -2187,15 +2739,74 @@
           if (e.key === "Escape") close();
           if (e.key === "ArrowLeft") show(current - 1);
           if (e.key === "ArrowRight") show(current + 1);
+          if (e.key === "+" || e.key === "=") setZoom(zoomScale + 0.5);
+          if (e.key === "-") setZoom(zoomScale - 0.5);
         });
         var touchX = null;
         lb.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
         lb.addEventListener("touchend", function (e) {
-          if (touchX === null) return;
+          if (touchX === null || zoomScale > 1) { touchX = null; return; }
           var dx = e.changedTouches[0].clientX - touchX;
           if (Math.abs(dx) > 48) show(current + (dx < 0 ? 1 : -1));
           touchX = null;
         }, { passive: true });
+
+
+        /* ---------- lightbox zoom ---------- */
+        var zoomScale = 1, zoomX = 0, zoomY = 0;
+        var lbZoomBtn = document.getElementById("lbZoom");
+        function applyZoom() {
+          lbImg.style.transform = zoomScale > 1
+            ? "translate(" + zoomX + "px," + zoomY + "px) scale(" + zoomScale + ")"
+            : "";
+          lbImg.classList.toggle("zoomed", zoomScale > 1);
+          lbZoomBtn.setAttribute("aria-pressed", zoomScale > 1 ? "true" : "false");
+          lbZoomBtn.setAttribute("aria-label", zoomScale > 1 ? "Zoom band karo" : "Photo zoom karo");
+          lbZoomBtn.textContent = zoomScale > 1 ? "－" : "＋";
+        }
+        function setZoom(scale) {
+          zoomScale = Math.max(1, Math.min(3, scale));
+          if (zoomScale === 1) { zoomX = 0; zoomY = 0; }
+          applyZoom();
+        }
+        function resetZoom() { zoomScale = 1; zoomX = 0; zoomY = 0; applyZoom(); }
+        lbZoomBtn.addEventListener("click", function () {
+          setSlideshow(false);
+          setZoom(zoomScale > 1 ? 1 : 2);
+        });
+        lbImg.addEventListener("dblclick", function () { setZoom(zoomScale > 1 ? 1 : 2); });
+        var pinchDist = 0, pinchScale = 1;
+        lbImg.addEventListener("touchstart", function (e) {
+          if (e.touches.length === 2) {
+            pinchDist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY);
+            pinchScale = zoomScale;
+          }
+        }, { passive: true });
+        lbImg.addEventListener("touchmove", function (e) {
+          if (e.touches.length === 2 && pinchDist) {
+            e.preventDefault();
+            var d = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY);
+            setZoom(pinchScale * d / pinchDist);
+          }
+        }, { passive: false });
+        var dragStart = null;
+        lbImg.addEventListener("pointerdown", function (e) {
+          if (zoomScale <= 1) return;
+          dragStart = { x: e.clientX - zoomX, y: e.clientY - zoomY };
+          lbImg.setPointerCapture(e.pointerId);
+        });
+        lbImg.addEventListener("pointermove", function (e) {
+          if (!dragStart) return;
+          zoomX = e.clientX - dragStart.x;
+          zoomY = e.clientY - dragStart.y;
+          applyZoom();
+        });
+        lbImg.addEventListener("pointerup", function () { dragStart = null; });
+        lbImg.addEventListener("pointercancel", function () { dragStart = null; });
 
         /* ---------- slideshow ---------- */
         var lbPlay = document.getElementById("lbPlay");
