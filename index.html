@@ -556,6 +556,23 @@
       .vr-empty{border:1px dashed var(--line);border-radius:12px;padding:1.1rem;color:var(--muted);text-align:center}
       .vr-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
       .vr-note{margin:.9rem 0 0;color:var(--muted);font-size:.86rem}
+      .agg-line{margin:0;padding:.35rem .1rem 0;font-size:.84rem;font-weight:600;color:var(--muted)}
+      .agg-line[hidden]{display:none}
+      .agg-line .heart-text{color:#c2435e}
+      .agg-line .stars-text{color:var(--star)}
+      .vr-all{border:1px solid var(--line);border-radius:12px;background:var(--accent-soft);padding:1rem 1.1rem;margin:1rem 0}
+      .vr-all[hidden]{display:none}
+      .vr-all h3,.vr-sub{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.45rem;font-weight:600;line-height:1.15;margin:0}
+      .vr-all .vr-stats{margin:.7rem 0 0}
+      .vr-all .vr-stat{background:var(--surface)}
+      .vr-most{display:grid;grid-template-columns:64px 1fr;gap:.9rem;align-items:center;margin-top:.9rem}
+      .vr-most[hidden]{display:none}
+      .vr-most img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+      .vr-most .vr-most-label{display:block;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+      .vr-most .vr-place{font-weight:700;display:block}
+      .vr-most .vr-meta{color:var(--muted);font-size:.88rem;display:block}
+      .vr-most .heart-text{color:#c2435e}
+      .vr-sub{margin-top:1.2rem}
       .foot-visitors{margin-top:.8rem}
       @media(max-width:640px){.topbar .visitor-counter{display:none!important}.visitor-pill .visitor-word{display:none}.responses-btn .responses-word{display:none}.vr-item{grid-template-columns:52px 1fr}.vr-item img{width:52px;height:52px}}
 
@@ -682,7 +699,7 @@
       <section id="gallery" class="wrap" aria-label="Travel photo gallery">
         <div class="section-head">
           <h2 id="galleryTitle">Safar ki photos</h2>
-          <p>36 photos — purani wali aur Instagram highlights wali, sections mein baanti hui. Photo par tap karo, badi hokar khul jayegi. Neeche diye stars se rating do, dil wala like karo, comment likho, ya photo download kar lo. Rating, like aur comment abhi aapke apne device par save hote hain.</p>
+          <p>36 photos — purani wali aur Instagram highlights wali, sections mein baanti hui. Photo par tap karo, badi hokar khul jayegi. Neeche diye stars se rating do, dil wala like karo, comment likho, ya photo download kar lo. Har photo ke neeche sab visitors ke kul likes aur average rating bhi dikhti hai; comment abhi aapke apne device par hi save hota hai.</p>
         </div>
 
         <div class="filters" role="group" aria-label="Photo filter">
@@ -953,7 +970,7 @@
             <h3>Aapki rating, like aur comments</h3>
             <p id="summaryLine"></p>
             <ul id="summaryList"></ul>
-            <p style="margin-top:0.6rem">Ye sab abhi aapke device par save hai. Ankit tak bhejne ke liye copy karke WhatsApp ya Instagram par bhej dein.</p>
+            <p style="margin-top:0.6rem">Aapke like aur rating sab visitors ke totals mein jud gaye hain. Comment abhi sirf aapke device par hai — Ankit tak bhejne ke liye copy karke WhatsApp ya Instagram par bhej dein.</p>
           </div>
           <div>
             <button type="button" class="btn btn-solid" id="copyRatingBtn">Copy karke bhejo</button>
@@ -968,10 +985,16 @@
           <div class="vr-head">
             <div>
               <h2>Visitor Responses</h2>
-              <p>Aapne jin photos ko rating di, like kiya ya jin par comment likha — wo sab yahan ek saath dikh raha hai.</p>
+              <p>Sab visitors ke kul likes aur ratings yahan dikhte hain, aur neeche aapke apne diye hue rating, like aur comment bhi.</p>
             </div>
             <span class="visitor-pill visitor-counter" hidden><span>Visitors:</span> <strong class="visitor-count"></strong></span>
           </div>
+          <div class="vr-all" id="vrAll" hidden>
+            <h3>Sab visitors ke totals</h3>
+            <div class="vr-stats" id="vrAllStats" aria-live="polite"></div>
+            <div class="vr-most" id="vrMost" hidden></div>
+          </div>
+          <h3 class="vr-sub">Aapke responses</h3>
           <div class="vr-stats" id="vrStats" aria-live="polite"></div>
           <div id="vrBody"></div>
           <div class="vr-actions">
@@ -979,7 +1002,7 @@
             <button type="button" class="btn btn-ghost" id="vrShareBtn">Summary share karo</button>
             <span class="copy-status" id="vrStatus" aria-live="polite" style="margin-top:0"></span>
           </div>
-          <p class="vr-note">Ye responses abhi sirf aapke device par save hain, isliye yahan sirf aapke diye hue rating, like aur comment dikhte hain. Sab visitors ke responses ek jagah dekhne ke liye website mein backend judna hoga — wo baad mein jodenge. Tab tak summary copy/share karke Ankit ko bhej sakte hain.</p>
+          <p class="vr-note">Likes aur ratings ab sab visitors ke totals mein judte hain — har photo ke neeche uske kul likes aur average rating dikhti hai. Comment ka text counter mein store nahi ho sakta, isliye comment abhi sirf aapke device par rehta hai; use Ankit tak bhejne ke liye summary copy/share kar dein. Totals mein har device ka pehla like aur pehli rating gini jaati hai — baad mein like hatane ya rating badalne se kul number nahi badalta.</p>
         </div>
       </section>
 
@@ -1290,13 +1313,14 @@
 
         /* ---------- rating / like / comment (visitor ke device par save) ---------- */
         var STORE_KEY = "ankit-diaries-visitor-v1";
-        var visitor = { ratings: {}, likes: {}, comments: {} };
+        var visitor = { ratings: {}, likes: {}, comments: {}, aggSent: {} };
         try {
           var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
           if (saved && typeof saved === "object") {
             if (saved.ratings) visitor.ratings = saved.ratings;
             if (saved.likes) visitor.likes = saved.likes;
             if (saved.comments) visitor.comments = saved.comments;
+            if (saved.aggSent) visitor.aggSent = saved.aggSent;
           }
         } catch (e) { /* storage band hai to is visit ke liye memory mein rahega */ }
         function saveVisitor() {
@@ -1313,6 +1337,120 @@
         }
         var placeById = {};
         cards.forEach(function (card) { placeById[photoId(card)] = card.getAttribute("data-place") || ""; });
+
+        /* ---------- sab visitors ke totals (Abacus counters, bina account) ----------
+           Namespace: ankit-travel-diaries
+           Keys: like-<photoid>, rating1-<photoid> … rating5-<photoid>,
+                 total-likes, total-ratings (aur visitor counter ki visits).
+           Abacus /hit sirf +1 karta hai, isliye rating alag-alag buckets mein
+           ek hit karke average nikala jata hai. Decrement nahi hai, isliye har
+           device ka pehla like / pehli rating hi totals mein judti hai
+           (aggSent flags localStorage mein dobara hit rokte hain).
+           Rate limit 30 requests / 10 second hai, isliye saari requests ek
+           paced queue se jaati hain aur card ke totals tab load hote hain jab
+           card screen ke paas aata hai. API fail ho to aggregate chhupa rehta
+           hai — koi nakli number nahi dikhta. 404 ka matlab hai counter abhi
+           bana hi nahi, yani asal value 0 hai. */
+        var AGG_BASE = "https://abacus.jasoncameron.dev";
+        var AGG_NS = "ankit-travel-diaries";
+        var aggCache = {};
+        var aggPendingGets = {};
+        var aggQueue = [];
+        var aggTokens = 22;
+        var aggSending = {};
+        var aggEls = {};
+        function pumpAggQueue() {
+          while (aggTokens > 0 && aggQueue.length) {
+            aggTokens--;
+            runAggTask(aggQueue.shift());
+          }
+        }
+        setInterval(function () {
+          if (aggTokens < 24) { aggTokens++; pumpAggQueue(); }
+        }, 450);
+        function enqueueAgg(task) {
+          var i = aggQueue.length;
+          while (i > 0 && aggQueue[i - 1].priority > task.priority) i--;
+          aggQueue.splice(i, 0, task);
+          pumpAggQueue();
+        }
+        function runAggTask(task) {
+          if (!window.fetch) { task.cb(null); return; }
+          var done = false;
+          var timer = null;
+          var opts = {};
+          if (window.AbortController) {
+            var ctrl = new AbortController();
+            opts.signal = ctrl.signal;
+            timer = setTimeout(function () { ctrl.abort(); }, 7000);
+          }
+          function finish(val) {
+            if (done) return;
+            done = true;
+            if (timer) clearTimeout(timer);
+            task.cb(val);
+          }
+          fetch(task.url, opts).then(function (res) {
+            if (res.status === 404 && task.allow404) return 0;
+            if (res.status === 429 && task.retries < 2) {
+              var wait = parseInt(res.headers.get("Retry-After") || "2000", 10);
+              if (!isFinite(wait) || wait < 500) wait = 2000;
+              if (wait > 15000) wait = 15000;
+              task.retries++;
+              done = true;
+              if (timer) clearTimeout(timer);
+              setTimeout(function () { enqueueAgg(task); }, wait);
+              return null;
+            }
+            if (!res.ok) throw new Error("agg");
+            return res.json().then(function (d) {
+              return (d && typeof d.value === "number" && isFinite(d.value)) ? d.value : null;
+            });
+          }).then(function (val) {
+            if (val !== null && val !== undefined) finish(val);
+            else if (!done) finish(null);
+          }).catch(function () { finish(null); });
+        }
+        function aggGet(key, priority, cb) {
+          if (Object.prototype.hasOwnProperty.call(aggCache, key)) { cb(aggCache[key]); return; }
+          if (aggPendingGets[key]) { aggPendingGets[key].push(cb); return; }
+          aggPendingGets[key] = [cb];
+          enqueueAgg({
+            priority: priority, retries: 0, allow404: true,
+            url: AGG_BASE + "/get/" + AGG_NS + "/" + key,
+            cb: function (val) {
+              var cbs = aggPendingGets[key] || [];
+              delete aggPendingGets[key];
+              if (val !== null) aggCache[key] = val;
+              cbs.forEach(function (f) { f(val); });
+            }
+          });
+        }
+        function aggSendOnce(flag, key, priority, after) {
+          if (visitor.aggSent[flag] || aggSending[flag]) return;
+          aggSending[flag] = true;
+          enqueueAgg({
+            priority: priority, retries: 0, allow404: false,
+            url: AGG_BASE + "/hit/" + AGG_NS + "/" + key,
+            cb: function (val) {
+              delete aggSending[flag];
+              if (val !== null) {
+                aggCache[key] = val;
+                visitor.aggSent[flag] = true;
+                saveVisitor();
+              }
+              if (after) after(val);
+            }
+          });
+        }
+        function sendAggLike(id, priority) {
+          aggSendOnce("like:" + id, "like-" + id, priority, function () { paintAggCard(id); });
+          aggSendOnce("like-total:" + id, "total-likes", priority, function () { paintAggTotals(); });
+        }
+        function sendAggRating(id, value, priority) {
+          aggSendOnce("rating:" + id, "rating" + value + "-" + id, priority, function () { paintAggCard(id); });
+          aggSendOnce("rating-total:" + id, "total-ratings", priority, function () { paintAggTotals(); });
+        }
 
         var RATING_WORDS = { 1: "Theek-thaak", 2: "Achhi", 3: "Badhiya", 4: "Bahut badhiya", 5: "Shaandaar!" };
         var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.6 5.3 5.8.8-4.2 4 1 5.8L12 16.6l-5.2 2.7 1-5.8-4.2-4 5.8-.8z"/></svg>';
@@ -1350,6 +1488,7 @@
                 visitor.ratings[id] = value;
                 preview = 0;
                 saveVisitor();
+                sendAggRating(id, value, 0);
                 paintAllRatings();
                 updateSummary();
               });
@@ -1369,6 +1508,7 @@
             e.preventDefault();
             visitor.ratings[id] = next;
             saveVisitor();
+            sendAggRating(id, next, 0);
             paintAllRatings();
             updateSummary();
             btns[next - 1].focus();
@@ -1409,7 +1549,7 @@
         function toggleLike(id) {
           if (!id) return;
           if (visitor.likes[id]) delete visitor.likes[id];
-          else visitor.likes[id] = true;
+          else { visitor.likes[id] = true; sendAggLike(id, 0); }
           saveVisitor();
           paintAllLikes();
           updateSummary();
@@ -1505,6 +1645,13 @@
           shareBtn.setAttribute("aria-label", place + " ki photo share karo");
           actions.appendChild(shareBtn);
 
+          var aggLine = document.createElement("p");
+          aggLine.className = "agg-line";
+          aggLine.hidden = true;
+          aggLine.setAttribute("aria-label", place + " — sab visitors ke kul likes aur average rating");
+          card.appendChild(aggLine);
+          aggEls[id] = aggLine;
+
           var status = document.createElement("span");
           status.className = "act-status";
           status.setAttribute("aria-live", "polite");
@@ -1580,6 +1727,162 @@
           paintComment();
         });
         paintAllLikes();
+
+        /* ---------- card par sab visitors ke likes + average rating ---------- */
+        var aggCardData = {};
+        function paintAggCard(id) {
+          var el = aggEls[id];
+          var d = aggCardData[id];
+          if (!el || !d || !d.loaded) return;
+          if (aggCache["like-" + id] !== undefined) d.likes = aggCache["like-" + id];
+          var count = 0, sum = 0, v;
+          for (v = 1; v <= 5; v++) {
+            var k = "rating" + v + "-" + id;
+            if (aggCache[k] !== undefined) d.buckets[v] = aggCache[k];
+            count += d.buckets[v] || 0;
+            sum += v * (d.buckets[v] || 0);
+          }
+          el.innerHTML = "";
+          var heart = document.createElement("span");
+          heart.className = "heart-text";
+          heart.textContent = "♥ ";
+          el.appendChild(heart);
+          el.appendChild(document.createTextNode(
+            d.likes.toLocaleString("en-IN") + (d.likes === 1 ? " like" : " likes") + "  ·  "));
+          var star = document.createElement("span");
+          star.className = "stars-text";
+          star.textContent = "★ ";
+          el.appendChild(star);
+          el.appendChild(document.createTextNode(count
+            ? (sum / count).toFixed(1) + " average (" + count.toLocaleString("en-IN") +
+              (count === 1 ? " rating)" : " ratings)")
+            : "abhi koi rating nahi"));
+          el.hidden = false;
+        }
+        function loadAggCard(card) {
+          var id = photoId(card);
+          if (aggCardData[id]) return;
+          var d = { likes: 0, buckets: [0, 0, 0, 0, 0, 0], loaded: false };
+          aggCardData[id] = d;
+          var keys = ["like-" + id];
+          for (var v = 1; v <= 5; v++) keys.push("rating" + v + "-" + id);
+          var left = keys.length, failed = false;
+          keys.forEach(function (key, idx) {
+            aggGet(key, 1, function (val) {
+              if (val === null) failed = true;
+              else if (idx === 0) d.likes = val;
+              else d.buckets[idx] = val;
+              if (--left === 0 && !failed) {
+                d.loaded = true;
+                paintAggCard(id);
+              }
+            });
+          });
+        }
+        if ("IntersectionObserver" in window) {
+          var aggObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                aggObserver.unobserve(entry.target);
+                loadAggCard(entry.target);
+              }
+            });
+          }, { rootMargin: "240px 0px" });
+          cards.forEach(function (card) { aggObserver.observe(card); });
+        } else {
+          cards.forEach(loadAggCard);
+        }
+
+        /* ---------- Visitor Responses: sab visitors ke totals ---------- */
+        function paintAggTotals() {
+          var likes = aggCache["total-likes"];
+          var ratings = aggCache["total-ratings"];
+          if (likes === undefined || ratings === undefined) return;
+          var box = document.getElementById("vrAll");
+          var stats = document.getElementById("vrAllStats");
+          if (!box || !stats) return;
+          stats.innerHTML = "";
+          [[likes, "kul likes"], [ratings, "kul ratings"]].forEach(function (pair) {
+            var el = document.createElement("span");
+            el.className = "vr-stat";
+            el.textContent = pair[0].toLocaleString("en-IN") + " " + pair[1];
+            stats.appendChild(el);
+          });
+          box.hidden = false;
+        }
+        aggGet("total-likes", 1, function (val) { if (val !== null) paintAggTotals(); });
+        aggGet("total-ratings", 1, function (val) { if (val !== null) paintAggTotals(); });
+
+        var aggMostStarted = false;
+        function loadMostLiked() {
+          if (aggMostStarted) return;
+          aggMostStarted = true;
+          var left = cards.length, failed = false, best = null, bestLikes = -1;
+          cards.forEach(function (card) {
+            aggGet("like-" + photoId(card), 3, function (val) {
+              if (val === null) failed = true;
+              else if (val > bestLikes) { bestLikes = val; best = card; }
+              if (--left === 0 && !failed) paintMostLiked(best, bestLikes);
+            });
+          });
+        }
+        function paintMostLiked(card, likes) {
+          var el = document.getElementById("vrMost");
+          if (!el) return;
+          el.innerHTML = "";
+          if (!card || likes <= 0) {
+            el.className = "vr-note";
+            el.textContent = "Sabse zyada pasand ki gayi photo: abhi tak kisi photo ko like nahi mila — pehla like aapka ho sakta hai.";
+            el.hidden = false;
+            return;
+          }
+          el.className = "vr-most";
+          var img = document.createElement("img");
+          img.src = card.querySelector("img").getAttribute("src");
+          img.alt = "";
+          img.loading = "lazy";
+          el.appendChild(img);
+          var div = document.createElement("div");
+          var label = document.createElement("span");
+          label.className = "vr-most-label";
+          label.textContent = "Sabse zyada pasand ki gayi photo";
+          div.appendChild(label);
+          var place = document.createElement("span");
+          place.className = "vr-place";
+          place.textContent = card.getAttribute("data-place") || "Photo";
+          div.appendChild(place);
+          var meta = document.createElement("span");
+          meta.className = "vr-meta";
+          var heart = document.createElement("span");
+          heart.className = "heart-text";
+          heart.textContent = "♥ ";
+          meta.appendChild(heart);
+          meta.appendChild(document.createTextNode(
+            likes.toLocaleString("en-IN") + (likes === 1 ? " like" : " likes")));
+          div.appendChild(meta);
+          el.appendChild(div);
+          el.hidden = false;
+        }
+        var vrSection = document.getElementById("visitor-responses");
+        if (vrSection && "IntersectionObserver" in window) {
+          var vrObserver = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+              vrObserver.disconnect();
+              loadMostLiked();
+            }
+          }, { rootMargin: "320px 0px" });
+          vrObserver.observe(vrSection);
+        } else {
+          loadMostLiked();
+        }
+
+        /* Pehle se diye hue like/rating (is update se pehle ke) totals mein
+           ek baar jod do — aggSent flags dobara count rok dete hain. */
+        cards.forEach(function (card) {
+          var id = photoId(card);
+          if (visitor.likes[id]) sendAggLike(id, 2);
+          if (visitor.ratings[id]) sendAggRating(id, visitor.ratings[id], 2);
+        });
 
         /* ---------- lightbox rating / like / download / share ---------- */
         var lbRatingPaint = buildRating(document.getElementById("lbRating"), "Is photo ko rating do",
